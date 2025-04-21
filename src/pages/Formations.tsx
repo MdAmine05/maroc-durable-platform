@@ -5,62 +5,62 @@ import Footer from '@/components/Footer';
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, FileText, Check } from "lucide-react";
+import { ArrowRight, BookOpen, GraduationCap } from "lucide-react";
 
-// Mock data for formations
+// Updated mock data for formations with appropriate formations related to soft skills, development, etc.
 const FORMATIONS = [
   {
     id: 1,
-    title: "Gestion de l'eau durable",
-    domain: "Eau",
-    duration: "4h",
-    progress: 65,
-    image: "https://images.unsplash.com/photo-1580845412072-84c62b9d6fee?q=80&w=1740&auto=format&fit=crop"
+    title: "Compétences en communication",
+    domain: "Soft Skills",
+    duration: "3h",
+    progress: 75,
+    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1740&auto=format&fit=crop"
   },
   {
     id: 2,
-    title: "Énergie renouvelable au Maroc",
-    domain: "Énergie",
-    duration: "6h",
-    progress: 30,
-    image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=1744&auto=format&fit=crop"
+    title: "Développement personnel",
+    domain: "Soft Skills",
+    duration: "4h",
+    progress: 40,
+    image: "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?q=80&w=1740&auto=format&fit=crop"
   },
   {
     id: 3,
-    title: "Agriculture biologique",
-    domain: "Agriculture",
-    duration: "8h",
-    progress: 100,
-    image: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=1740&auto=format&fit=crop"
+    title: "Programmation en Java",
+    domain: "Développement",
+    duration: "6h",
+    progress: 20,
+    image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1740&auto=format&fit=crop"
   },
   {
     id: 4,
-    title: "Économie sociale et solidaire",
-    domain: "Économie Sociale",
+    title: "Gestion de projets agiles",
+    domain: "Gestion",
     duration: "5h",
     progress: 0,
-    image: "https://images.unsplash.com/photo-1556012018-50c5c0da73bf?q=80&w=1740&auto=format&fit=crop"
+    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1740&auto=format&fit=crop"
   },
   {
     id: 5,
-    title: "Gestion des déchets",
+    title: "Sensibilisation au développement durable",
     domain: "Environnement",
     duration: "3h",
-    progress: 45,
-    image: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=1740&auto=format&fit=crop"
+    progress: 90,
+    image: "https://images.unsplash.com/photo-1500673922987-e212871fec22?q=80&w=1740&auto=format&fit=crop"
   },
   {
     id: 6,
-    title: "Développement durable urbain",
-    domain: "Urbanisme",
-    duration: "7h",
-    progress: 10,
-    image: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=1744&auto=format&fit=crop"
+    title: "Leadership et management",
+    domain: "Soft Skills",
+    duration: "4h",
+    progress: 60,
+    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1740&auto=format&fit=crop"
   }
 ];
 
-// List of domains for filtering
-const DOMAINS = ["Tous", "Énergie", "Eau", "Agriculture", "Économie Sociale", "Environnement", "Urbanisme"];
+// Updated domains for filtering
+const DOMAINS = ["Tous", "Soft Skills", "Développement", "Gestion", "Environnement"];
 
 const FormationCard = ({ formation }: { formation: typeof FORMATIONS[0] }) => {
   return (
@@ -78,12 +78,12 @@ const FormationCard = ({ formation }: { formation: typeof FORMATIONS[0] }) => {
           </button>
           {formation.progress === 100 ? (
             <button className="flex items-center space-x-2 bg-brand-blue text-white py-2 px-4 rounded-md hover:bg-opacity-90 transition-colors">
-              <Check size={18} />
+              <GraduationCap size={18} />
               <span>Passer quiz</span>
             </button>
           ) : null}
           <button className="flex items-center space-x-2 bg-white text-brand-blue py-2 px-4 rounded-md hover:bg-opacity-90 transition-colors">
-            <FileText size={18} />
+            <BookOpen size={18} />
             <span>Télécharger PDF</span>
           </button>
         </div>
@@ -183,3 +183,4 @@ const Formations = () => {
 };
 
 export default Formations;
+
