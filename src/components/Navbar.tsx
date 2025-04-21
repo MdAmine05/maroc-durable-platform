@@ -1,11 +1,12 @@
 
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -16,7 +17,7 @@ const Navbar = () => {
     { name: 'Formations', path: '/formations' },
     { name: 'Quiz', path: '/quiz' },
     { name: 'Formateur', path: '/formateur' },
-    { name: 'Contact', path: '#contact' },
+    { name: 'Contact', path: '/contact' },
   ];
 
   return (
@@ -40,7 +41,7 @@ const Navbar = () => {
               <Link
                 key={link.name}
                 to={link.path}
-                className="text-gray-600 hover:text-brand-blue transition-colors"
+                className={`text-gray-600 hover:text-brand-blue transition-colors ${location.pathname === link.path ? "font-bold text-brand-blue" : ""}`}
               >
                 {link.name}
               </Link>
@@ -106,4 +107,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-

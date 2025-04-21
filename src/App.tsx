@@ -12,6 +12,7 @@ import QuizCertification from "./pages/QuizCertification";
 import Auth from "./pages/Auth";
 import FormationSpace from "./pages/FormationSpace";
 import AdminDashboard from "./pages/AdminDashboard";
+import Contact from "./pages/Contact";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +29,7 @@ const App = () => (
           <Route path="/quiz" element={<QuizCertification />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/formateur" element={<FormationSpace />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="/admin" element={<AdminDashboard />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
