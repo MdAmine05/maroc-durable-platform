@@ -114,11 +114,44 @@ const Formations = () => {
     <div className="min-h-screen flex flex-col">
       <Navbar />
       <main className="flex-grow container mx-auto px-4 py-8">
-        <div className="mb-12 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold mb-4 text-brand-blue">Nos Formations</h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Découvrez nos formations dédiées au développement durable et à l'environnement.
-            Améliorez vos compétences et contribuez à un Maroc plus durable.
+        <div className="mb-12 text-center relative">
+          <div className="absolute inset-0 -z-10">
+            {/* Light abstract wave background for visual identity */}
+            <svg
+              viewBox="0 0 1440 320"
+              fill="none"
+              preserveAspectRatio="none"
+              className="w-full h-[180px] md:h-[220px] opacity-80"
+            >
+              <path 
+                fill="#CDDC39" 
+                fillOpacity="0.36"
+                d="M0,160L80,154.7C160,149,320,139,480,144C640,149,800,171,960,154.7C1120,139,1280,85,1360,58.7L1440,32L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"
+              />
+              <path 
+                fill="#009688" 
+                fillOpacity="0.25"
+                d="M0,256L80,218.7C160,181,320,107,480,112C640,117,800,203,960,234.7C1120,267,1280,245,1360,234.7L1440,224L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"
+              />
+              <path 
+                fill="#0D47A1"
+                fillOpacity="0.09"
+                d="M0,320L80,293.3C160,267,320,213,480,202.7C640,192,800,224,960,208C1120,192,1280,128,1360,96L1440,64L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"
+              />
+            </svg>
+          </div>
+          <h1 className="text-3xl md:text-4xl font-bold mb-4 text-brand-blue drop-shadow-sm">
+            Plateforme de formations FMDD
+          </h1>
+          <p className="text-lg text-gray-700 max-w-2xl mx-auto font-medium mb-2">
+            Le projet de la plateforme en ligne du <span className="font-semibold text-brand-teal">FMDD</span> vise à faciliter l’accès à la formation pour les jeunes du Maroc.
+          </p>
+          <p className="text-base text-gray-600 max-w-2xl mx-auto mb-2">
+            Découvrez des modules variés, notamment en soft skills, pour renforcer vos compétences professionnelles et personnelles. 
+            Apprenez à votre rythme, obtenez des certificats et bénéficiez d’un accompagnement personnalisé dans votre parcours.
+          </p>
+          <p className="text-base text-gray-600 max-w-2xl mx-auto">
+            Notre objectif principal : lutter contre le chômage en favorisant l'autonomie et l’employabilité de nos bénéficiaires.
           </p>
         </div>
         
