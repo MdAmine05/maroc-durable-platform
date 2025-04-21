@@ -1,8 +1,8 @@
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Button } from "@/components/ui/button";
 import { Menu, X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -11,85 +11,92 @@ const Navbar = () => {
     setIsMenuOpen(!isMenuOpen);
   };
 
+  const links = [
+    { name: 'Accueil', path: '/' },
+    { name: 'Formations', path: '/formations' },
+    { name: 'Quiz', path: '/quiz' },
+    { name: 'Formateur', path: '/formateur' },
+    { name: 'Contact', path: '#contact' },
+  ];
+
   return (
-    <nav className="sticky top-0 z-50 bg-white shadow-sm">
-      <div className="container mx-auto px-4 py-3">
-        <div className="flex justify-between items-center">
-          {/* Logo */}
-          <Link to="/" className="flex items-center">
-            <img 
-              src="/lovable-uploads/250f78b7-15c1-48c5-8d8d-17e0584cc52f.png" 
-              alt="Forum Marocain pour le Développement Durable" 
-              className="h-16 w-auto"
-            />
+    <header className="bg-white shadow-sm sticky top-0 z-50">
+      <div className="container mx-auto px-4">
+        <div className="flex justify-between items-center h-16">
+          <Link to="/" className="flex items-center space-x-2">
+            <span className="sr-only">Forum Marocain pour le Développement Durable</span>
+            <div className="w-10 h-10 bg-brand-blue rounded-full flex items-center justify-center text-white font-bold">FM</div>
+            <span className="text-brand-blue font-semibold text-lg hidden md:block">FMDD</span>
           </Link>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex space-x-8 items-center">
-            <Link to="/" className="text-brand-blue font-medium hover:text-primary transition-colors">
-              Accueil
-            </Link>
-            <Link to="/about" className="text-brand-blue font-medium hover:text-primary transition-colors">
-              À propos
-            </Link>
-            <Link to="/events" className="text-brand-blue font-medium hover:text-primary transition-colors">
-              Événements
-            </Link>
-            <Link to="/resources" className="text-brand-blue font-medium hover:text-primary transition-colors">
-              Ressources
-            </Link>
-            <Link to="/membership" className="text-brand-blue font-medium hover:text-primary transition-colors">
-              Adhésion
-            </Link>
-            <Link to="/contact" className="text-brand-blue font-medium hover:text-primary transition-colors">
-              Contact
-            </Link>
-            <Button className="bg-brand-teal text-white hover:bg-opacity-90">
-              Rejoindre
-            </Button>
-          </div>
+          {/* Desktop navigation */}
+          <nav className="hidden md:flex space-x-6">
+            {links.map((link) => (
+              <Link
+                key={link.name}
+                to={link.path}
+                className="text-gray-600 hover:text-brand-blue transition-colors"
+              >
+                {link.name}
+              </Link>
+            ))}
+          </nav>
 
-          {/* Mobile Menu Button */}
-          <div className="md:hidden">
-            <Button 
-              variant="ghost" 
-              size="icon" 
+          <div className="flex items-center space-x-4">
+            <Link to="/auth">
+              <Button variant="outline" className="hidden md:block">
+                Connexion
+              </Button>
+            </Link>
+            <Link to="/auth">
+              <Button className="hidden md:block bg-brand-blue hover:bg-brand-blue/90">
+                Rejoindre
+              </Button>
+            </Link>
+            
+            {/* Mobile menu button */}
+            <button
               onClick={toggleMenu}
-              aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+              className="md:hidden text-gray-600 focus:outline-none"
             >
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </Button>
+            </button>
           </div>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile menu */}
         {isMenuOpen && (
-          <div className="md:hidden py-4 space-y-4">
-            <Link to="/" className="block text-brand-blue font-medium py-2">
-              Accueil
-            </Link>
-            <Link to="/about" className="block text-brand-blue font-medium py-2">
-              À propos
-            </Link>
-            <Link to="/events" className="block text-brand-blue font-medium py-2">
-              Événements
-            </Link>
-            <Link to="/resources" className="block text-brand-blue font-medium py-2">
-              Ressources
-            </Link>
-            <Link to="/membership" className="block text-brand-blue font-medium py-2">
-              Adhésion
-            </Link>
-            <Link to="/contact" className="block text-brand-blue font-medium py-2">
-              Contact
-            </Link>
-            <Button className="bg-brand-teal text-white hover:bg-opacity-90 w-full">
-              Rejoindre
-            </Button>
+          <div className="md:hidden py-4 border-t">
+            <nav className="flex flex-col space-y-4">
+              {links.map((link) => (
+                <Link
+                  key={link.name}
+                  to={link.path}
+                  className="text-gray-600 hover:text-brand-blue transition-colors px-2 py-1"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {link.name}
+                </Link>
+              ))}
+              <Link 
+                to="/auth" 
+                className="bg-gray-100 text-gray-800 px-3 py-2 rounded-md text-center"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Connexion
+              </Link>
+              <Link 
+                to="/auth" 
+                className="bg-brand-blue text-white px-3 py-2 rounded-md text-center"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Rejoindre
+              </Link>
+            </nav>
           </div>
         )}
       </div>
-    </nav>
+    </header>
   );
 };
 
