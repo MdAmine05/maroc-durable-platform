@@ -25,7 +25,12 @@ const Navbar = () => {
         <div className="flex justify-between items-center h-16">
           <Link to="/" className="flex items-center space-x-2">
             <span className="sr-only">Forum Marocain pour le Développement Durable</span>
-            <div className="w-10 h-10 bg-brand-blue rounded-full flex items-center justify-center text-white font-bold">FM</div>
+            <img 
+              src="/lovable-uploads/880c57f9-7ab0-4214-80fd-419aa603d8a6.png" 
+              alt="Forum Marocain pour le Développement Durable" 
+              className="h-10 w-10 object-contain" 
+              draggable={false}
+            />
             <span className="text-brand-blue font-semibold text-lg hidden md:block">FMDD</span>
           </Link>
 
@@ -101,3 +106,4 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
