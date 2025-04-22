@@ -144,14 +144,14 @@ const Formations = () => {
             Plateforme de formations FMDD
           </h1>
           <p className="text-lg text-gray-700 max-w-2xl mx-auto font-medium mb-2">
-            Le projet de la plateforme en ligne du <span className="font-semibold text-brand-teal">FMDD</span> vise à faciliter l’accès à la formation pour les jeunes du Maroc.
+            Le projet de la plateforme en ligne du <span className="font-semibold text-brand-teal">FMDD</span> vise à faciliter l'accès à la formation pour les jeunes du Maroc.
           </p>
           <p className="text-base text-gray-600 max-w-2xl mx-auto mb-2">
             Découvrez des modules variés, notamment en soft skills, pour renforcer vos compétences professionnelles et personnelles. 
-            Apprenez à votre rythme, obtenez des certificats et bénéficiez d’un accompagnement personnalisé dans votre parcours.
+            Apprenez à votre rythme, obtenez des certificats et bénéficiez d'un accompagnement personnalisé dans votre parcours.
           </p>
           <p className="text-base text-gray-600 max-w-2xl mx-auto">
-            Notre objectif principal : lutter contre le chômage en favorisant l'autonomie et l’employabilité de nos bénéficiaires.
+            Notre objectif principal : lutter contre le chômage en favorisant l'autonomie et l'employabilité de nos bénéficiaires.
           </p>
         </div>
         
