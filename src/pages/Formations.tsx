@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { Progress } from "@/components/ui/progress";
+import { Progress } from "./Progress";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, BookOpen, GraduationCap, Layout } from "lucide-react";
