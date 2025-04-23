@@ -6,12 +6,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Eye, EyeOff, Facebook, Linkedin } from "lucide-react";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Eye, EyeOff, Facebook, Linkedin, Google } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const Auth2 = () => {
   const [isLoginMode, setIsLoginMode] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
+  const [userRole, setUserRole] = useState("apprenant");
 
   const toggleMode = () => {
     setIsLoginMode(!isLoginMode);
@@ -27,10 +29,10 @@ const Auth2 = () => {
       <main className="flex-grow flex items-center justify-center px-4 py-12 bg-gray-50">
         <div className="w-full max-w-5xl overflow-hidden rounded-2xl shadow-xl">
           <div className="flex flex-col md:flex-row">
-            {/* Left Side - Login */}
+            {/* Left Side - Login/Register Form */}
             <div 
               className={cn(
-                "w-full md:w-1/2 bg-brand-teal p-8 md:p-12 flex flex-col justify-center",
+                "w-full md:w-1/2 bg-brand-teal p-8 md:p-12 flex flex-col justify-center transition-all duration-500 ease-in-out",
                 isLoginMode ? "order-1 md:order-1" : "order-2 md:order-1"
               )}
             >
@@ -47,6 +49,28 @@ const Auth2 = () => {
                 
                 {isLoginMode ? (
                   <form className="space-y-4">
+                    <div className="flex gap-4 mb-6">
+                      <Button variant="outline" className="flex-1 flex gap-2 bg-white text-brand-teal hover:bg-white/90">
+                        <Facebook size={18} />
+                        Facebook
+                      </Button>
+                      <Button variant="outline" className="flex-1 flex gap-2 bg-white text-brand-teal hover:bg-white/90">
+                        <Google size={18} />
+                        Google
+                      </Button>
+                      <Button variant="outline" className="flex-1 flex gap-2 bg-white text-brand-teal hover:bg-white/90">
+                        <Linkedin size={18} />
+                        LinkedIn
+                      </Button>
+                    </div>
+                    
+                    <div className="relative flex items-center justify-center text-sm my-6">
+                      <span className="bg-brand-teal px-2 text-white z-10">ou</span>
+                      <div className="absolute inset-0 flex items-center">
+                        <span className="w-full border-t border-white/20"></span>
+                      </div>
+                    </div>
+
                     <div>
                       <Label htmlFor="login-email" className="text-white">Email</Label>
                       <Input
@@ -70,11 +94,7 @@ const Auth2 = () => {
                           className="absolute right-3 top-1/2 -translate-y-1/2 text-white/70 hover:text-white"
                           onClick={toggleShowPassword}
                         >
-                          {showPassword ? (
-                            <EyeOff size={18} />
-                          ) : (
-                            <Eye size={18} />
-                          )}
+                          {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                         </button>
                       </div>
                     </div>
@@ -118,10 +138,10 @@ const Auth2 = () => {
               </div>
             </div>
 
-            {/* Right Side - Register */}
+            {/* Right Side - Register/Login Info */}
             <div 
               className={cn(
-                "w-full md:w-1/2 bg-white p-8 md:p-12 flex flex-col justify-center",
+                "w-full md:w-1/2 bg-white p-8 md:p-12 flex flex-col justify-center transition-all duration-500 ease-in-out",
                 isLoginMode ? "order-2 md:order-2" : "order-1 md:order-2"
               )}
             >
@@ -142,6 +162,10 @@ const Auth2 = () => {
                       <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
                         <Facebook size={18} />
                         Facebook
+                      </Button>
+                      <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
+                        <Google size={18} />
+                        Google
                       </Button>
                       <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
                         <Linkedin size={18} />
@@ -177,11 +201,7 @@ const Auth2 = () => {
                           className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-800"
                           onClick={toggleShowPassword}
                         >
-                          {showPassword ? (
-                            <EyeOff size={18} />
-                          ) : (
-                            <Eye size={18} />
-                          )}
+                          {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                         </button>
                       </div>
                     </div>
@@ -189,6 +209,21 @@ const Auth2 = () => {
                       <Label>Confirmer le mot de passe</Label>
                       <Input type="password" placeholder="••••••••" className="border-gray-300" />
                     </div>
+                    
+                    <div className="space-y-3">
+                      <Label>Je suis un:</Label>
+                      <RadioGroup defaultValue={userRole} onValueChange={setUserRole} className="flex gap-4">
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="apprenant" id="apprenant" />
+                          <Label htmlFor="apprenant">Apprenant</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <RadioGroupItem value="formateur" id="formateur" />
+                          <Label htmlFor="formateur">Formateur</Label>
+                        </div>
+                      </RadioGroup>
+                    </div>
+
                     <div className="flex items-center space-x-2 my-1">
                       <Checkbox id="terms" />
                       <label
@@ -237,3 +272,4 @@ const Auth2 = () => {
 };
 
 export default Auth2;
+
