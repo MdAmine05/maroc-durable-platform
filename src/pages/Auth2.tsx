@@ -29,7 +29,7 @@ const Auth2 = () => {
       <Navbar />
       <main className="flex-grow flex items-center justify-center px-4 py-12 bg-gray-50">
         <div className={cn(
-          "w-full max-w-5xl overflow-hidden rounded-2xl shadow-xl relative min-h-[600px]",
+          "w-full max-w-6xl overflow-hidden rounded-2xl shadow-xl relative min-h-[700px]",
           "transition-all duration-700 ease-in-out"
         )}>
           {/* Sign In Container */}
@@ -165,7 +165,7 @@ const Auth2 = () => {
 
           {/* Overlay Container */}
           <div className={cn(
-            "absolute top-0 left-1/2 w-1/2 h-full overflow-hidden transition-transform duration-700 ease-in-out",
+            "absolute top-0 left-1/2 w-1/2 h-full overflow-hidden transition-transform duration-700 ease-in-out z-10",
             isLoginMode ? "transform translate-x-0" : "transform -translate-x-full"
           )}>
             {/* Overlay */}
