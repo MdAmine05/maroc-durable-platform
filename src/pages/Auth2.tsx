@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -38,58 +37,49 @@ const Auth2 = () => {
             "flex flex-col justify-center p-12 bg-white",
             !isLoginMode && "transform translate-x-full opacity-0"
           )}>
-            <h2 className="text-3xl font-bold mb-6 text-brand-blue">Se connecter</h2>
-            {/* Login Form */}
+            <h2 className="text-3xl font-bold mb-2 text-brand-teal">Vous avez déjà un compte?</h2>
+            <p className="mb-8 text-gray-600">
+              Connectez-vous pour accéder à votre espace personnel et suivre vos formations
+            </p>
+            
             <div className="space-y-6">
-              <div className="flex gap-3">
-                <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
-                  <SocialIcon name="facebook" />
-                  Facebook
-                </Button>
-                <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
-                  <SocialIcon name="google" />
-                  Google
-                </Button>
-                <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
-                  <SocialIcon name="linkedin" />
-                  LinkedIn
-                </Button>
+              <div>
+                <Label>Email</Label>
+                <Input type="email" placeholder="nom@example.com" className="border-gray-300" />
               </div>
-
-              <div className="relative flex items-center justify-center text-sm">
-                <span className="bg-white px-2 text-gray-500 z-10">ou</span>
-                <div className="absolute inset-0 flex items-center">
-                  <span className="w-full border-t border-gray-300"></span>
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                <div>
-                  <Label>Email</Label>
-                  <Input type="email" placeholder="nom@example.com" className="border-gray-300" />
-                </div>
+              <div className="relative">
+                <Label>Mot de passe</Label>
                 <div className="relative">
-                  <Label>Mot de passe</Label>
-                  <div className="relative">
-                    <Input
-                      type={showPassword ? "text" : "password"}
-                      placeholder="••••••••"
-                      className="border-gray-300 pr-10"
-                    />
-                    <button
-                      type="button"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-800"
-                      onClick={toggleShowPassword}
-                    >
-                      {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                    </button>
-                  </div>
+                  <Input
+                    type={showPassword ? "text" : "password"}
+                    placeholder="••••••••"
+                    className="border-gray-300 pr-10"
+                  />
+                  <button
+                    type="button"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-800"
+                    onClick={toggleShowPassword}
+                  >
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
                 </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <Checkbox id="remember" />
+                <Label htmlFor="remember" className="text-sm">Se souvenir de moi</Label>
               </div>
 
               <Button className="w-full bg-brand-teal hover:bg-brand-teal/90 text-white">
                 Se connecter
               </Button>
+
+              <p className="text-sm text-center">
+                Pas encore de compte? {" "}
+                <button onClick={toggleMode} className="text-brand-teal hover:underline">
+                  S'inscrire
+                </button>
+              </p>
             </div>
           </div>
 
@@ -99,26 +89,23 @@ const Auth2 = () => {
             "flex flex-col justify-center p-12 bg-white",
             isLoginMode && "transform -translate-x-full opacity-0"
           )}>
-            <h2 className="text-3xl font-bold mb-6 text-brand-blue">S'inscrire</h2>
-            {/* Register Form */}
+            <h2 className="text-3xl font-bold mb-2 text-brand-blue">Créer un compte</h2>
+            <p className="mb-8 text-gray-600">
+              Rejoignez notre communauté et accédez à des formations exclusives
+            </p>
+
             <div className="space-y-6">
-              <div className="flex gap-3">
+              <div className="flex gap-4">
                 <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
-                  <SocialIcon name="facebook" />
-                  Facebook
+                  <SocialIcon name="facebook" /> Facebook
                 </Button>
                 <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
-                  <SocialIcon name="google" />
-                  Google
-                </Button>
-                <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
-                  <SocialIcon name="linkedin" />
-                  LinkedIn
+                  <SocialIcon name="linkedin" /> LinkedIn
                 </Button>
               </div>
 
               <div className="relative flex items-center justify-center text-sm">
-                <span className="bg-white px-2 text-gray-500 z-10">ou</span>
+                <span className="bg-white px-2 text-gray-500">ou</span>
                 <div className="absolute inset-0 flex items-center">
                   <span className="w-full border-t border-gray-300"></span>
                 </div>
@@ -141,25 +128,23 @@ const Auth2 = () => {
                   <Label>Confirmer le mot de passe</Label>
                   <Input type="password" placeholder="••••••••" className="border-gray-300" />
                 </div>
-                
-                <div className="space-y-3">
-                  <Label>Je suis un:</Label>
-                  <RadioGroup defaultValue={userRole} onValueChange={setUserRole} className="flex gap-4">
-                    <div className="flex items-center space-x-2">
-                      <RadioGroupItem value="apprenant" id="apprenant" />
-                      <Label htmlFor="apprenant">Apprenant</Label>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <RadioGroupItem value="formateur" id="formateur" />
-                      <Label htmlFor="formateur">Formateur</Label>
-                    </div>
-                  </RadioGroup>
+
+                <div className="flex items-center gap-2">
+                  <Checkbox id="terms" />
+                  <Label htmlFor="terms" className="text-sm">J'accepte les conditions générales d'utilisation</Label>
                 </div>
               </div>
 
               <Button className="w-full bg-brand-teal hover:bg-brand-teal/90 text-white">
-                S'inscrire
+                Rejoindre Gratuitement
               </Button>
+
+              <p className="text-sm text-center">
+                Déjà inscrit? {" "}
+                <button onClick={toggleMode} className="text-brand-teal hover:underline">
+                  Se connecter
+                </button>
+              </p>
             </div>
           </div>
 
@@ -179,14 +164,14 @@ const Auth2 = () => {
                 "transform transition-transform duration-700 ease-in-out",
                 isLoginMode ? "-translate-x-[20%]" : "translate-x-0"
               )}>
-                <h2 className="text-3xl font-bold mb-4">Déjà inscrit ?</h2>
-                <p className="mb-6">Connectez-vous pour accéder à votre espace personnel</p>
+                <h2 className="text-3xl font-bold mb-4">Bienvenue!</h2>
+                <p className="mb-6">Connectez-vous avec vos identifiants pour accéder à votre espace personnel</p>
                 <Button 
                   variant="outline" 
                   className="border-white text-white hover:bg-white/10"
                   onClick={toggleMode}
                 >
-                  Se connecter
+                  S'inscrire
                 </Button>
               </div>
 
@@ -196,14 +181,14 @@ const Auth2 = () => {
                 "transform transition-transform duration-700 ease-in-out",
                 !isLoginMode ? "translate-x-[20%]" : "translate-x-0"
               )}>
-                <h2 className="text-3xl font-bold mb-4">Nouveau ici ?</h2>
-                <p className="mb-6">Inscrivez-vous et commencez votre voyage d'apprentissage</p>
+                <h2 className="text-3xl font-bold mb-4">Rejoignez-nous!</h2>
+                <p className="mb-6">Créez un compte pour accéder à nos formations et obtenir vos certifications</p>
                 <Button 
                   variant="outline" 
                   className="border-white text-white hover:bg-white/10"
                   onClick={toggleMode}
                 >
-                  S'inscrire
+                  Se connecter
                 </Button>
               </div>
             </div>
