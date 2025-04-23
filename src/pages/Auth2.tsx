@@ -1,13 +1,13 @@
-
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import SocialIcon from '@/components/SocialIcon';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Eye, EyeOff, Facebook, Linkedin, Google } from "lucide-react";
+import { Eye, EyeOff, Facebook, Linkedin } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const Auth2 = () => {
@@ -29,7 +29,6 @@ const Auth2 = () => {
       <main className="flex-grow flex items-center justify-center px-4 py-12 bg-gray-50">
         <div className="w-full max-w-5xl overflow-hidden rounded-2xl shadow-xl">
           <div className="flex flex-col md:flex-row">
-            {/* Left Side - Login/Register Form */}
             <div 
               className={cn(
                 "w-full md:w-1/2 bg-brand-teal p-8 md:p-12 flex flex-col justify-center transition-all duration-500 ease-in-out",
@@ -51,15 +50,15 @@ const Auth2 = () => {
                   <form className="space-y-4">
                     <div className="flex gap-4 mb-6">
                       <Button variant="outline" className="flex-1 flex gap-2 bg-white text-brand-teal hover:bg-white/90">
-                        <Facebook size={18} />
+                        <SocialIcon name="facebook" />
                         Facebook
                       </Button>
                       <Button variant="outline" className="flex-1 flex gap-2 bg-white text-brand-teal hover:bg-white/90">
-                        <Google size={18} />
+                        <SocialIcon name="google" />
                         Google
                       </Button>
                       <Button variant="outline" className="flex-1 flex gap-2 bg-white text-brand-teal hover:bg-white/90">
-                        <Linkedin size={18} />
+                        <SocialIcon name="linkedin" />
                         LinkedIn
                       </Button>
                     </div>
@@ -138,7 +137,6 @@ const Auth2 = () => {
               </div>
             </div>
 
-            {/* Right Side - Register/Login Info */}
             <div 
               className={cn(
                 "w-full md:w-1/2 bg-white p-8 md:p-12 flex flex-col justify-center transition-all duration-500 ease-in-out",
@@ -160,15 +158,15 @@ const Auth2 = () => {
                   <form className="space-y-4">
                     <div className="flex gap-4 mb-6">
                       <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
-                        <Facebook size={18} />
+                        <SocialIcon name="facebook" />
                         Facebook
                       </Button>
                       <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
-                        <Google size={18} />
+                        <SocialIcon name="google" />
                         Google
                       </Button>
                       <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
-                        <Linkedin size={18} />
+                        <SocialIcon name="linkedin" />
                         LinkedIn
                       </Button>
                     </div>
@@ -272,4 +270,3 @@ const Auth2 = () => {
 };
 
 export default Auth2;
-
