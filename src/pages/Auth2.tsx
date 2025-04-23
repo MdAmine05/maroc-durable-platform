@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -28,14 +29,15 @@ const Auth2 = () => {
       <Navbar />
       <main className="flex-grow flex items-center justify-center px-4 py-12 bg-gray-50">
         <div className="w-full max-w-5xl overflow-hidden rounded-2xl shadow-xl">
-          <div className="flex flex-col md:flex-row">
+          <div className="flex flex-col md:flex-row h-full">
+            {/* Left panel */}
             <div 
               className={cn(
-                "w-full md:w-1/2 bg-brand-teal p-8 md:p-12 flex flex-col justify-center transition-all duration-500 ease-in-out",
+                "w-full md:w-1/2 bg-brand-teal p-8 md:p-12 flex flex-col justify-center relative transition-all duration-500 ease-in-out",
                 isLoginMode ? "order-1 md:order-1" : "order-2 md:order-1"
               )}
             >
-              <div className="max-w-md mx-auto w-full">
+              <div className="max-w-md mx-auto w-full transition-opacity duration-500">
                 <h2 className="text-3xl font-bold mb-6 text-white">
                   {isLoginMode ? "Vous avez déjà un compte?" : "Bienvenue!"}
                 </h2>
@@ -47,8 +49,8 @@ const Auth2 = () => {
                 </p>
                 
                 {isLoginMode ? (
-                  <form className="space-y-4">
-                    <div className="flex gap-4 mb-6">
+                  <form className="space-y-4 opacity-100 transition-all duration-500">
+                    <div className="flex gap-3 mb-6">
                       <Button variant="outline" className="flex-1 flex gap-2 bg-white text-brand-teal hover:bg-white/90">
                         <SocialIcon name="facebook" />
                         Facebook
@@ -111,13 +113,13 @@ const Auth2 = () => {
                     </Button>
                   </form>
                 ) : (
-                  <div className="flex flex-col items-center justify-center h-full space-y-6">
+                  <div className="flex flex-col items-center justify-center space-y-6 opacity-100 transition-all duration-500 min-h-[400px] md:min-h-[500px]">
                     <p className="text-white text-center">
                       Pas encore inscrit? Créez un compte pour accéder à nos formations et suivre votre progression.
                     </p>
                     <Button 
                       onClick={toggleMode} 
-                      className="bg-white text-brand-teal hover:bg-white/90 px-8"
+                      className="bg-white text-brand-teal hover:bg-white/90 px-8 transform transition-transform duration-300 hover:scale-105"
                     >
                       S'inscrire
                     </Button>
@@ -128,7 +130,7 @@ const Auth2 = () => {
                   <div className="mt-6">
                     <p className="text-sm text-white/80">
                       Pas encore de compte?{" "}
-                      <button onClick={toggleMode} className="underline hover:text-white">
+                      <button onClick={toggleMode} className="underline hover:text-white transition-colors duration-300">
                         S'inscrire
                       </button>
                     </p>
@@ -137,13 +139,14 @@ const Auth2 = () => {
               </div>
             </div>
 
+            {/* Right panel */}
             <div 
               className={cn(
-                "w-full md:w-1/2 bg-white p-8 md:p-12 flex flex-col justify-center transition-all duration-500 ease-in-out",
+                "w-full md:w-1/2 bg-white p-8 md:p-12 flex flex-col justify-center relative transition-all duration-500 ease-in-out",
                 isLoginMode ? "order-2 md:order-2" : "order-1 md:order-2"
               )}
             >
-              <div className="max-w-md mx-auto w-full">
+              <div className="max-w-md mx-auto w-full transition-opacity duration-500">
                 <h2 className="text-3xl font-bold mb-6 text-brand-blue">
                   {isLoginMode ? "Rejoignez-nous!" : "Créer un compte"}
                 </h2>
@@ -155,8 +158,8 @@ const Auth2 = () => {
                 </p>
                 
                 {!isLoginMode ? (
-                  <form className="space-y-4">
-                    <div className="flex gap-4 mb-6">
+                  <form className="space-y-4 opacity-100 transition-all duration-500">
+                    <div className="flex gap-3 mb-6">
                       <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
                         <SocialIcon name="facebook" />
                         Facebook
@@ -236,13 +239,13 @@ const Auth2 = () => {
                     </Button>
                   </form>
                 ) : (
-                  <div className="flex flex-col items-center justify-center h-full space-y-6">
+                  <div className="flex flex-col items-center justify-center space-y-6 opacity-100 transition-all duration-500 min-h-[400px] md:min-h-[500px]">
                     <p className="text-gray-600 text-center">
                       Créez un compte pour accéder à nos formations et suivre votre progression.
                     </p>
                     <Button 
                       onClick={toggleMode} 
-                      className="bg-brand-teal hover:bg-brand-teal/90 text-white px-8"
+                      className="bg-brand-teal hover:bg-brand-teal/90 text-white px-8 transform transition-transform duration-300 hover:scale-105"
                     >
                       Créer un compte
                     </Button>
@@ -253,7 +256,7 @@ const Auth2 = () => {
                   <div className="mt-6">
                     <p className="text-sm text-gray-600">
                       Déjà inscrit?{" "}
-                      <button onClick={toggleMode} className="text-brand-teal hover:underline">
+                      <button onClick={toggleMode} className="text-brand-teal hover:underline transition-colors duration-300">
                         Se connecter
                       </button>
                     </p>
