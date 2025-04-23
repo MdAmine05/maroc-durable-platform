@@ -5,121 +5,227 @@ import Footer from '@/components/Footer';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Facebook, Linkedin } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Eye, EyeOff, Facebook, Linkedin } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const Auth2 = () => {
   const [isLoginMode, setIsLoginMode] = useState(true);
+  const [showPassword, setShowPassword] = useState(false);
 
   const toggleMode = () => {
     setIsLoginMode(!isLoginMode);
   };
 
+  const toggleShowPassword = () => {
+    setShowPassword(!showPassword);
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
-      <main className="flex-grow container mx-auto px-4 py-12">
-        <div className="max-w-4xl mx-auto overflow-hidden rounded-2xl shadow-xl">
-          <div className="relative flex flex-col md:flex-row h-[600px]">
-            {/* Sliding content container */}
+      <main className="flex-grow flex items-center justify-center px-4 py-12 bg-gray-50">
+        <div className="w-full max-w-5xl overflow-hidden rounded-2xl shadow-xl">
+          <div className="flex flex-col md:flex-row">
+            {/* Left Side - Login */}
             <div 
               className={cn(
-                "absolute inset-0 flex transition-transform duration-500 ease-in-out",
-                isLoginMode ? "translate-x-0" : "-translate-x-1/2"
+                "w-full md:w-1/2 bg-brand-teal p-8 md:p-12 flex flex-col justify-center",
+                isLoginMode ? "order-1 md:order-1" : "order-2 md:order-1"
               )}
             >
-              {/* Login Section */}
-              <div className="min-w-full md:w-1/2 bg-brand-teal p-8 flex flex-col justify-center items-center text-white">
-                <h2 className="text-3xl font-bold mb-6">Vous avez déjà un compte?</h2>
-                <p className="text-center mb-8 text-white/90">
-                  Connectez-vous pour accéder à votre espace personnel et suivre vos formations
+              <div className="max-w-md mx-auto w-full">
+                <h2 className="text-3xl font-bold mb-6 text-white">
+                  {isLoginMode ? "Vous avez déjà un compte?" : "Bienvenue!"}
+                </h2>
+                <p className="mb-8 text-white/90">
+                  {isLoginMode 
+                    ? "Connectez-vous pour accéder à votre espace personnel et suivre vos formations"
+                    : "Connectez-vous avec vos identifiants pour accéder à votre espace personnel"
+                  }
                 </p>
-                <form className="w-full max-w-sm space-y-4">
-                  <div>
-                    <Label htmlFor="login-email" className="text-white">Email</Label>
-                    <Input
-                      id="login-email"
-                      type="email"
-                      placeholder="nom@example.com"
-                      className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="login-password" className="text-white">Mot de passe</Label>
-                    <Input
-                      id="login-password"
-                      type="password"
-                      placeholder="••••••••"
-                      className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
-                    />
-                  </div>
-                  <Button className="w-full bg-white text-brand-teal hover:bg-white/90">
-                    Se connecter
-                  </Button>
-                </form>
-                <div className="mt-6">
-                  <p className="text-sm text-white/80">
-                    Pas encore de compte?{" "}
-                    <button onClick={toggleMode} className="underline hover:text-white">
-                      S'inscrire
-                    </button>
-                  </p>
-                </div>
-              </div>
-
-              {/* Register Section */}
-              <div className="min-w-full md:w-1/2 bg-white p-8 flex flex-col justify-center items-center">
-                <h2 className="text-3xl font-bold mb-6 text-brand-blue">Créer un compte</h2>
-                <p className="text-center mb-8 text-gray-600">
-                  Rejoignez notre communauté et accédez à des formations exclusives
-                </p>
-                <div className="flex gap-4 mb-8">
-                  <Button variant="outline" className="flex gap-2">
-                    <Facebook size={20} />
-                    Facebook
-                  </Button>
-                  <Button variant="outline" className="flex gap-2">
-                    <Linkedin size={20} />
-                    LinkedIn
-                  </Button>
-                </div>
-                <div className="relative w-full max-w-sm mb-8">
-                  <div className="absolute inset-0 flex items-center">
-                    <span className="w-full border-t"></span>
-                  </div>
-                  <div className="relative flex justify-center text-sm">
-                    <span className="px-2 bg-white text-gray-500">ou</span>
-                  </div>
-                </div>
-                <form className="w-full max-w-sm space-y-4">
-                  <div>
-                    <Label>Nom complet</Label>
-                    <Input placeholder="Mohammed El Amrani" />
-                  </div>
-                  <div>
-                    <Label>Email</Label>
-                    <Input type="email" placeholder="nom@example.com" />
-                  </div>
-                  <div>
-                    <Label>Mot de passe</Label>
-                    <Input type="password" placeholder="••••••••" />
-                  </div>
-                  <div>
-                    <Label>Confirmer le mot de passe</Label>
-                    <Input type="password" placeholder="••••••••" />
-                  </div>
-                  <Button className="w-full bg-brand-teal hover:bg-brand-teal/90 text-white">
-                    Rejoindre Gratuitement
-                  </Button>
-                </form>
-                <div className="mt-6">
-                  <p className="text-sm text-gray-600">
-                    Déjà inscrit?{" "}
-                    <button onClick={toggleMode} className="text-brand-teal hover:underline">
+                
+                {isLoginMode ? (
+                  <form className="space-y-4">
+                    <div>
+                      <Label htmlFor="login-email" className="text-white">Email</Label>
+                      <Input
+                        id="login-email"
+                        type="email"
+                        placeholder="nom@example.com"
+                        className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                      />
+                    </div>
+                    <div className="relative">
+                      <Label htmlFor="login-password" className="text-white">Mot de passe</Label>
+                      <div className="relative">
+                        <Input
+                          id="login-password"
+                          type={showPassword ? "text" : "password"}
+                          placeholder="••••••••"
+                          className="bg-white/10 border-white/20 text-white placeholder:text-white/50 pr-10"
+                        />
+                        <button 
+                          type="button"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-white/70 hover:text-white"
+                          onClick={toggleShowPassword}
+                        >
+                          {showPassword ? (
+                            <EyeOff size={18} />
+                          ) : (
+                            <Eye size={18} />
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Checkbox id="remember" className="border-white/50 data-[state=checked]:bg-white data-[state=checked]:text-brand-teal" />
+                      <label
+                        htmlFor="remember"
+                        className="text-sm font-medium leading-none text-white peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                      >
+                        Se souvenir de moi
+                      </label>
+                    </div>
+                    <Button className="w-full bg-white text-brand-teal hover:bg-white/90">
                       Se connecter
-                    </button>
-                  </p>
-                </div>
+                    </Button>
+                  </form>
+                ) : (
+                  <div className="flex flex-col items-center justify-center h-full space-y-6">
+                    <p className="text-white text-center">
+                      Pas encore inscrit? Créez un compte pour accéder à nos formations et suivre votre progression.
+                    </p>
+                    <Button 
+                      onClick={toggleMode} 
+                      className="bg-white text-brand-teal hover:bg-white/90 px-8"
+                    >
+                      S'inscrire
+                    </Button>
+                  </div>
+                )}
+                
+                {isLoginMode && (
+                  <div className="mt-6">
+                    <p className="text-sm text-white/80">
+                      Pas encore de compte?{" "}
+                      <button onClick={toggleMode} className="underline hover:text-white">
+                        S'inscrire
+                      </button>
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Right Side - Register */}
+            <div 
+              className={cn(
+                "w-full md:w-1/2 bg-white p-8 md:p-12 flex flex-col justify-center",
+                isLoginMode ? "order-2 md:order-2" : "order-1 md:order-2"
+              )}
+            >
+              <div className="max-w-md mx-auto w-full">
+                <h2 className="text-3xl font-bold mb-6 text-brand-blue">
+                  {isLoginMode ? "Rejoignez-nous!" : "Créer un compte"}
+                </h2>
+                <p className="text-center mb-6 text-gray-600">
+                  {isLoginMode 
+                    ? "Créez un compte pour accéder à nos formations et obtenir vos certifications"
+                    : "Rejoignez notre communauté et accédez à des formations exclusives"
+                  }
+                </p>
+                
+                {!isLoginMode ? (
+                  <form className="space-y-4">
+                    <div className="flex gap-4 mb-6">
+                      <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
+                        <Facebook size={18} />
+                        Facebook
+                      </Button>
+                      <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
+                        <Linkedin size={18} />
+                        LinkedIn
+                      </Button>
+                    </div>
+                    
+                    <div className="relative flex items-center justify-center text-sm my-6">
+                      <span className="bg-white px-2 text-gray-500 z-10">ou</span>
+                      <div className="absolute inset-0 flex items-center">
+                        <span className="w-full border-t border-gray-300"></span>
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <Label>Nom complet</Label>
+                      <Input placeholder="Mohammed El Amrani" className="border-gray-300" />
+                    </div>
+                    <div>
+                      <Label>Email</Label>
+                      <Input type="email" placeholder="nom@example.com" className="border-gray-300" />
+                    </div>
+                    <div className="relative">
+                      <Label>Mot de passe</Label>
+                      <div className="relative">
+                        <Input 
+                          type={showPassword ? "text" : "password"} 
+                          placeholder="••••••••" 
+                          className="border-gray-300 pr-10"
+                        />
+                        <button 
+                          type="button"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-800"
+                          onClick={toggleShowPassword}
+                        >
+                          {showPassword ? (
+                            <EyeOff size={18} />
+                          ) : (
+                            <Eye size={18} />
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                    <div>
+                      <Label>Confirmer le mot de passe</Label>
+                      <Input type="password" placeholder="••••••••" className="border-gray-300" />
+                    </div>
+                    <div className="flex items-center space-x-2 my-1">
+                      <Checkbox id="terms" />
+                      <label
+                        htmlFor="terms"
+                        className="text-sm font-medium leading-none text-gray-700 peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                      >
+                        J'accepte les conditions générales d'utilisation
+                      </label>
+                    </div>
+                    <Button className="w-full bg-brand-teal hover:bg-brand-teal/90 text-white">
+                      Rejoindre Gratuitement
+                    </Button>
+                  </form>
+                ) : (
+                  <div className="flex flex-col items-center justify-center h-full space-y-6">
+                    <p className="text-gray-600 text-center">
+                      Créez un compte pour accéder à nos formations et suivre votre progression.
+                    </p>
+                    <Button 
+                      onClick={toggleMode} 
+                      className="bg-brand-teal hover:bg-brand-teal/90 text-white px-8"
+                    >
+                      Créer un compte
+                    </Button>
+                  </div>
+                )}
+                
+                {!isLoginMode && (
+                  <div className="mt-6">
+                    <p className="text-sm text-gray-600">
+                      Déjà inscrit?{" "}
+                      <button onClick={toggleMode} className="text-brand-teal hover:underline">
+                        Se connecter
+                      </button>
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           </div>
