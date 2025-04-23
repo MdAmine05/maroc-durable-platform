@@ -13,6 +13,7 @@ import Auth from "./pages/Auth";
 import FormationSpace from "./pages/FormationSpace";
 import AdminDashboard from "./pages/AdminDashboard";
 import Contact from "./pages/Contact";
+import FormationContent from "./pages/FormationContent";
 
 const queryClient = new QueryClient();
 
@@ -26,6 +27,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/style-guide" element={<StyleGuide />} />
           <Route path="/formations" element={<Formations />} />
+          <Route path="/formation/:id" element={<FormationContent />} />
           <Route path="/quiz" element={<QuizCertification />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/formateur" element={<FormationSpace />} />

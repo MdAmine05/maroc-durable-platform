@@ -1,4 +1,6 @@
+
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Progress } from "./Progress";
@@ -69,15 +71,19 @@ const FormationCard = ({ formation }: { formation: typeof FORMATIONS[0] }) => {
           className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-6 gap-3">
-          <button className="flex items-center justify-center gap-2 bg-brand-teal/90 text-white py-2.5 px-5 rounded-lg hover:bg-brand-teal transition-colors backdrop-blur-sm">
-            <ArrowRight size={18} />
-            <span>Reprendre</span>
-          </button>
-          {formation.progress === 100 ? (
-            <button className="flex items-center justify-center gap-2 bg-brand-blue/90 text-white py-2.5 px-5 rounded-lg hover:bg-brand-blue transition-colors backdrop-blur-sm">
-              <GraduationCap size={18} />
-              <span>Passer quiz</span>
+          <Link to={`/formation/${formation.id}`}>
+            <button className="flex items-center justify-center gap-2 bg-brand-teal/90 text-white py-2.5 px-5 rounded-lg hover:bg-brand-teal transition-colors backdrop-blur-sm w-full">
+              <ArrowRight size={18} />
+              <span>{formation.progress > 0 ? "Reprendre" : "Commencer"}</span>
             </button>
+          </Link>
+          {formation.progress === 100 ? (
+            <Link to={`/quiz`}>
+              <button className="flex items-center justify-center gap-2 bg-brand-blue/90 text-white py-2.5 px-5 rounded-lg hover:bg-brand-blue transition-colors backdrop-blur-sm w-full">
+                <GraduationCap size={18} />
+                <span>Passer quiz</span>
+              </button>
+            </Link>
           ) : null}
           <button className="flex items-center justify-center gap-2 bg-white/90 text-brand-blue py-2.5 px-5 rounded-lg hover:bg-white transition-colors backdrop-blur-sm">
             <BookOpen size={18} />
