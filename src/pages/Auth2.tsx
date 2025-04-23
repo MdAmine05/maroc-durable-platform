@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -6,14 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Eye, EyeOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const Auth2 = () => {
   const [isLoginMode, setIsLoginMode] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
-  const [userRole, setUserRole] = useState("apprenant");
 
   const toggleMode = () => {
     setIsLoginMode(!isLoginMode);
@@ -28,7 +27,7 @@ const Auth2 = () => {
       <Navbar />
       <main className="flex-grow flex items-center justify-center px-4 py-12 bg-gray-50">
         <div className={cn(
-          "w-full max-w-6xl overflow-hidden rounded-2xl shadow-xl relative min-h-[700px]",
+          "w-full max-w-6xl overflow-hidden rounded-2xl shadow-xl relative min-h-[800px]",
           "transition-all duration-700 ease-in-out"
         )}>
           {/* Sign In Container */}
@@ -43,6 +42,27 @@ const Auth2 = () => {
             </p>
             
             <div className="space-y-6">
+              <div className="space-y-4">
+                <div className="flex gap-2">
+                  <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
+                    <SocialIcon name="facebook" /> Facebook
+                  </Button>
+                  <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
+                    <SocialIcon name="google" /> Google
+                  </Button>
+                  <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
+                    <SocialIcon name="linkedin" /> LinkedIn
+                  </Button>
+                </div>
+
+                <div className="relative flex items-center justify-center text-sm">
+                  <span className="bg-white px-2 text-gray-500">ou</span>
+                  <div className="absolute inset-0 flex items-center">
+                    <span className="w-full border-t border-gray-300"></span>
+                  </div>
+                </div>
+              </div>
+
               <div>
                 <Label>Email</Label>
                 <Input type="email" placeholder="nom@example.com" className="border-gray-300" />
@@ -74,8 +94,8 @@ const Auth2 = () => {
                 Se connecter
               </Button>
 
-              <p className="text-sm text-center">
-                Pas encore de compte? {" "}
+              <p className="text-sm text-center text-gray-600">
+                Pas encore inscrit? {" "}
                 <button onClick={toggleMode} className="text-brand-teal hover:underline">
                   S'inscrire
                 </button>
@@ -89,15 +109,18 @@ const Auth2 = () => {
             "flex flex-col justify-center p-12 bg-white",
             isLoginMode && "transform -translate-x-full opacity-0"
           )}>
-            <h2 className="text-3xl font-bold mb-2 text-brand-blue">Créer un compte</h2>
+            <h2 className="text-3xl font-bold mb-2 text-[#0066CC]">Créer un compte</h2>
             <p className="mb-8 text-gray-600">
               Rejoignez notre communauté et accédez à des formations exclusives
             </p>
 
             <div className="space-y-6">
-              <div className="flex gap-4">
+              <div className="flex gap-2">
                 <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
                   <SocialIcon name="facebook" /> Facebook
+                </Button>
+                <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
+                  <SocialIcon name="google" /> Google
                 </Button>
                 <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
                   <SocialIcon name="linkedin" /> LinkedIn
@@ -139,7 +162,7 @@ const Auth2 = () => {
                 Rejoindre Gratuitement
               </Button>
 
-              <p className="text-sm text-center">
+              <p className="text-sm text-center text-gray-600">
                 Déjà inscrit? {" "}
                 <button onClick={toggleMode} className="text-brand-teal hover:underline">
                   Se connecter
