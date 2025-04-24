@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -8,11 +7,34 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Eye, EyeOff } from "lucide-react";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from "@/lib/utils";
 
 const Auth2 = () => {
   const [isLoginMode, setIsLoginMode] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
+  const [formData, setFormData] = useState({
+    email: '',
+    password: '',
+    name: '',
+    confirmPassword: '',
+    userType: 'apprenant'
+  });
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleUserTypeChange = (value) => {
+    setFormData(prev => ({
+      ...prev,
+      userType: value
+    }));
+  };
 
   const toggleMode = () => {
     setIsLoginMode(!isLoginMode);
@@ -20,6 +42,11 @@ const Auth2 = () => {
 
   const toggleShowPassword = () => {
     setShowPassword(!showPassword);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log('Form submitted:', formData);
   };
 
   return (
@@ -41,7 +68,7 @@ const Auth2 = () => {
               Connectez-vous pour accéder à votre espace personnel et suivre vos formations
             </p>
             
-            <div className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-4">
                 <div className="flex gap-2">
                   <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
@@ -64,16 +91,29 @@ const Auth2 = () => {
               </div>
 
               <div>
-                <Label>Email</Label>
-                <Input type="email" placeholder="nom@example.com" className="border-gray-300" />
+                <Label htmlFor="login-email">Email</Label>
+                <Input 
+                  id="login-email"
+                  name="email"
+                  type="email" 
+                  placeholder="nom@example.com" 
+                  className="border-gray-300"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                />
               </div>
+
               <div className="relative">
-                <Label>Mot de passe</Label>
+                <Label htmlFor="login-password">Mot de passe</Label>
                 <div className="relative">
                   <Input
+                    id="login-password"
+                    name="password"
                     type={showPassword ? "text" : "password"}
                     placeholder="••••••••"
                     className="border-gray-300 pr-10"
+                    value={formData.password}
+                    onChange={handleInputChange}
                   />
                   <button
                     type="button"
@@ -90,17 +130,17 @@ const Auth2 = () => {
                 <Label htmlFor="remember" className="text-sm">Se souvenir de moi</Label>
               </div>
 
-              <Button className="w-full bg-brand-teal hover:bg-brand-teal/90 text-white">
+              <Button type="submit" className="w-full bg-brand-teal hover:bg-brand-teal/90 text-white">
                 Se connecter
               </Button>
 
               <p className="text-sm text-center text-gray-600">
                 Pas encore inscrit? {" "}
-                <button onClick={toggleMode} className="text-brand-teal hover:underline">
+                <button type="button" onClick={toggleMode} className="text-brand-teal hover:underline">
                   S'inscrire
                 </button>
               </p>
-            </div>
+            </form>
           </div>
 
           {/* Sign Up Container */}
@@ -114,15 +154,15 @@ const Auth2 = () => {
               Rejoignez notre communauté et accédez à des formations exclusives
             </p>
 
-            <div className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6">
               <div className="flex gap-2">
-                <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
+                <Button type="button" variant="outline" className="flex-1 flex gap-2 border-gray-300">
                   <SocialIcon name="facebook" /> Facebook
                 </Button>
-                <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
+                <Button type="button" variant="outline" className="flex-1 flex gap-2 border-gray-300">
                   <SocialIcon name="google" /> Google
                 </Button>
-                <Button variant="outline" className="flex-1 flex gap-2 border-gray-300">
+                <Button type="button" variant="outline" className="flex-1 flex gap-2 border-gray-300">
                   <SocialIcon name="linkedin" /> LinkedIn
                 </Button>
               </div>
@@ -136,20 +176,70 @@ const Auth2 = () => {
 
               <div className="space-y-4">
                 <div>
-                  <Label>Nom complet</Label>
-                  <Input placeholder="Mohammed El Amrani" className="border-gray-300" />
+                  <Label htmlFor="register-name">Nom complet</Label>
+                  <Input 
+                    id="register-name"
+                    name="name"
+                    placeholder="Mohammed El Amrani" 
+                    className="border-gray-300"
+                    value={formData.name}
+                    onChange={handleInputChange}
+                  />
                 </div>
                 <div>
-                  <Label>Email</Label>
-                  <Input type="email" placeholder="nom@example.com" className="border-gray-300" />
+                  <Label htmlFor="register-email">Email</Label>
+                  <Input 
+                    id="register-email"
+                    name="email"
+                    type="email" 
+                    placeholder="nom@example.com" 
+                    className="border-gray-300"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                  />
                 </div>
                 <div>
-                  <Label>Mot de passe</Label>
-                  <Input type="password" placeholder="••••••••" className="border-gray-300" />
+                  <Label htmlFor="register-password">Mot de passe</Label>
+                  <Input 
+                    id="register-password"
+                    name="password"
+                    type="password" 
+                    placeholder="••••••••" 
+                    className="border-gray-300"
+                    value={formData.password}
+                    onChange={handleInputChange}
+                  />
                 </div>
                 <div>
-                  <Label>Confirmer le mot de passe</Label>
-                  <Input type="password" placeholder="••••••••" className="border-gray-300" />
+                  <Label htmlFor="register-confirm-password">Confirmer le mot de passe</Label>
+                  <Input 
+                    id="register-confirm-password"
+                    name="confirmPassword"
+                    type="password" 
+                    placeholder="••••••••" 
+                    className="border-gray-300"
+                    value={formData.confirmPassword}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label>Type d'utilisateur</Label>
+                  <RadioGroup
+                    defaultValue="apprenant"
+                    value={formData.userType}
+                    onValueChange={handleUserTypeChange}
+                    className="flex flex-col space-y-1"
+                  >
+                    <div className="flex items-center space-x-2">
+                      <RadioGroupItem value="apprenant" id="apprenant" />
+                      <Label htmlFor="apprenant">Apprenant</Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <RadioGroupItem value="formateur" id="formateur" />
+                      <Label htmlFor="formateur">Formateur</Label>
+                    </div>
+                  </RadioGroup>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -158,17 +248,17 @@ const Auth2 = () => {
                 </div>
               </div>
 
-              <Button className="w-full bg-brand-teal hover:bg-brand-teal/90 text-white">
+              <Button type="submit" className="w-full bg-brand-teal hover:bg-brand-teal/90 text-white">
                 Rejoindre Gratuitement
               </Button>
 
               <p className="text-sm text-center text-gray-600">
                 Déjà inscrit? {" "}
-                <button onClick={toggleMode} className="text-brand-teal hover:underline">
+                <button type="button" onClick={toggleMode} className="text-brand-teal hover:underline">
                   Se connecter
                 </button>
               </p>
-            </div>
+            </form>
           </div>
 
           {/* Overlay Container */}
