@@ -17,6 +17,7 @@ const Navbar = () => {
     { name: 'Formations', path: '/formations' },
     { name: 'Quiz', path: '/quiz' },
     { name: 'Formateur', path: '/formateur' },
+    { name: 'Espace Formateur', path: '/formateur2' },
     { name: 'Contact', path: '/contact' },
   ];
 
