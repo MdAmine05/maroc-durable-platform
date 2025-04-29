@@ -16,6 +16,11 @@ import FormationSpace from "./pages/FormationSpace";
 import AdminDashboard from "./pages/AdminDashboard";
 import Contact from "./pages/Contact";
 import FormationContent from "./pages/FormationContent";
+import Formateur2 from "./pages/Formateur2";
+import FormationGestion from "./pages/FormationGestion";
+import FormationStats from "./pages/FormationStats";
+import FormationSettings from "./pages/FormationSettings";
+import FormationPayments from "./pages/FormationPayments";
 
 const queryClient = new QueryClient();
 
@@ -34,6 +39,11 @@ const App = () => (
           <Route path="/auth" element={<Auth />} />
           <Route path="/auth2" element={<Auth2 />} />
           <Route path="/formateur" element={<FormationSpace />} />
+          <Route path="/formateur2" element={<Formateur2 />} />
+          <Route path="/formateur2/gestion" element={<FormationGestion />} />
+          <Route path="/formateur2/stats" element={<FormationStats />} />
+          <Route path="/formateur2/parametres" element={<FormationSettings />} />
+          <Route path="/formateur2/paiements" element={<FormationPayments />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/admin" element={<AdminDashboard />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
