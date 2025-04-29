@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -15,6 +16,7 @@ import FormationSpace from "./pages/FormationSpace";
 import AdminDashboard from "./pages/AdminDashboard";
 import Contact from "./pages/Contact";
 import FormationContent from "./pages/FormationContent";
+import Formateur2 from "./pages/Formateur2";
 
 const queryClient = new QueryClient();
 
@@ -33,6 +35,7 @@ const App = () => (
           <Route path="/auth" element={<Auth />} />
           <Route path="/auth2" element={<Auth2 />} />
           <Route path="/formateur" element={<FormationSpace />} />
+          <Route path="/formateur2" element={<Formateur2 />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/admin" element={<AdminDashboard />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
