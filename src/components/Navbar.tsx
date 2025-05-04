@@ -15,6 +15,7 @@ const Navbar = () => {
   const links = [
     { name: 'Accueil', path: '/' },
     { name: 'Formations', path: '/formations' },
+    { name: 'E-Learning', path: '/course-player' },
     { name: 'Quiz', path: '/quiz' },
     { name: 'Formateur', path: '/formateur' },
     { name: 'Contact', path: '/contact' },
