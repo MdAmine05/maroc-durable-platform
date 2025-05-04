@@ -1,6 +1,5 @@
-
 import { useState, useEffect } from 'react';
-import { ArrowLeft, Menu, X, Book, CheckCircle, PlayCircle, Clock, Download, ChevronRight, ChevronLeft, FileText, FileImage } from 'lucide-react';
+import { ArrowLeft, Menu, X, Book, CheckCircle, PlayCircle, Clock, Download, ChevronRight, ChevronLeft, FileText, FileImage, ExternalLink, GraduationCap } from 'lucide-react';
 import { Progress } from "@/components/ui/progress";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -11,6 +10,7 @@ import { Link } from 'react-router-dom';
 const mockCourseData = {
   id: 1,
   title: "Introduction au développement web moderne",
+  examLink: "/quiz", // Added exam link
   modules: [
     {
       id: 1,
@@ -80,6 +80,19 @@ const mockCourseData = {
       resources: [
         { id: 8, title: "React Essentials", type: "PDF", url: "#" },
         { id: 9, title: "Code source des exemples", type: "ZIP", url: "#" }
+      ]
+    },
+    {
+      id: 6,
+      title: "Bonnes pratiques",
+      description: "Apprenez les bonnes pratiques du développement web moderne pour des applications performantes et maintenables.",
+      duration: "40 min",
+      contentType: "text", // New text content type
+      contentText: "Le développement web moderne exige l'adoption de bonnes pratiques pour garantir des applications performantes, sécurisées et maintenables. Voici quelques principes essentiels :\n\n1. **Écrire un code propre et lisible** - Utilisez une indentation cohérente, des noms de variables descriptifs et des commentaires pertinents.\n\n2. **Optimiser les performances** - Minimisez les requêtes HTTP, compressez les ressources et utilisez la mise en cache.\n\n3. **Sécuriser vos applications** - Protégez-vous contre les injections SQL, le XSS et autres vulnérabilités.\n\n4. **Concevoir des interfaces responsives** - Assurez-vous que votre site s'affiche correctement sur tous les appareils.\n\n5. **Tester régulièrement** - Implémentez des tests unitaires, d'intégration et end-to-end.\n\n6. **Utiliser le versioning** - Adoptez Git pour suivre les modifications et collaborer efficacement.\n\n7. **Documenter votre code** - Facilitez la maintenance et l'évolution de votre projet.\n\nEn suivant ces bonnes pratiques, vous améliorerez significativement la qualité de vos applications web.",
+      thumbnailUrl: "https://images.unsplash.com/photo-1555066931-4365d14bab8c",
+      completed: false,
+      resources: [
+        { id: 10, title: "Guide des bonnes pratiques", type: "PDF", url: "#" }
       ]
     }
   ]
@@ -193,6 +206,7 @@ const CoursePlayer = () => {
                 <ContentPlayer 
                   contentType={activeModule.contentType}
                   contentUrl={activeModule.contentUrl}
+                  contentText={activeModule.contentText}
                   thumbnailUrl={activeModule.thumbnailUrl} 
                 />
                 
@@ -203,6 +217,11 @@ const CoursePlayer = () => {
                   onPrevious={goToPreviousModule}
                   onNext={goToNextModule}
                 />
+                
+                {/* Final Exam Link - shown only when reaching the last module */}
+                {activeModuleId === mockCourseData.modules[mockCourseData.modules.length - 1].id && (
+                  <FinalExam examLink={mockCourseData.examLink} />
+                )}
                 
                 {/* Exercises section */}
                 <Exercises moduleId={activeModuleId} />
@@ -362,10 +381,12 @@ const Sidebar = ({
 const ContentPlayer = ({ 
   contentType, 
   contentUrl, 
+  contentText,
   thumbnailUrl 
 }: { 
   contentType: string, 
-  contentUrl: string, 
+  contentUrl?: string, 
+  contentText?: string,
   thumbnailUrl: string 
 }) => {
   const handleActionClick = () => {
@@ -375,6 +396,30 @@ const ContentPlayer = ({
     }
   };
 
+  // If content is text type, render formatted text content
+  if (contentType === "text" && contentText) {
+    return (
+      <div className="bg-white border border-gray-200 rounded-lg p-6 mb-6 prose max-w-none">
+        {contentText.split('\n\n').map((paragraph, index) => {
+          // Handle markdown-style bold text with **
+          const formattedText = paragraph.replace(
+            /\*\*(.*?)\*\*/g, 
+            '<strong>$1</strong>'
+          );
+          
+          return (
+            <p 
+              key={index} 
+              className="mb-4 last:mb-0"
+              dangerouslySetInnerHTML={{ __html: formattedText }}
+            />
+          );
+        })}
+      </div>
+    );
+  }
+
+  // For other content types (video, pdf, quiz, image)
   return (
     <div className="aspect-video bg-black rounded-lg overflow-hidden mb-6 relative">
       {/* Display content based on type */}
@@ -409,6 +454,33 @@ const ContentPlayer = ({
       {/* Content type indicator */}
       <div className="absolute top-4 right-4 bg-black bg-opacity-75 text-white px-3 py-1 rounded-full text-xs uppercase">
         {contentType}
+      </div>
+    </div>
+  );
+};
+
+// New component for Final Exam Link
+const FinalExam = ({ examLink }: { examLink: string }) => {
+  return (
+    <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-indigo-100 rounded-lg p-6 mt-8 mb-8">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between">
+        <div className="mb-4 md:mb-0">
+          <div className="flex items-center">
+            <GraduationCap className="h-6 w-6 text-brand-blue mr-2" />
+            <h2 className="text-lg font-bold">Examen Final</h2>
+          </div>
+          <p className="text-sm text-gray-600 mt-1">
+            Félicitations pour avoir terminé tous les modules! Êtes-vous prêt à valider vos connaissances?
+          </p>
+        </div>
+        <Link to={examLink}>
+          <Button
+            className="bg-brand-blue hover:bg-brand-blue/90 flex items-center"
+          >
+            <span>Commencer l'examen</span>
+            <ExternalLink className="h-4 w-4 ml-2" />
+          </Button>
+        </Link>
       </div>
     </div>
   );
