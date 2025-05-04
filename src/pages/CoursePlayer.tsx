@@ -5,6 +5,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from 'react-router-dom';
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Card, CardContent } from "@/components/ui/card";
 
 // Mock data to simulate a Laravel API response
 const mockCourseData = {
@@ -42,11 +44,47 @@ const mockCourseData = {
     },
     {
       id: 3,
-      title: "JavaScript Bases",
-      description: "Apprenez les fondamentaux de JavaScript, le langage de programmation du web.",
-      duration: "63 min",
-      contentType: "quiz", // Added content type
-      contentUrl: "#",
+      title: "JavaScript Bases - Quiz",
+      description: "Testez vos connaissances sur les fondamentaux de JavaScript.",
+      duration: "15 min",
+      contentType: "quiz", // Quiz content type
+      quiz: {
+        questions: [
+          {
+            id: 1,
+            text: "Quelle est la syntaxe correcte pour déclarer une variable constante en JavaScript?",
+            options: [
+              { id: "a", text: "var x = 5;" },
+              { id: "b", text: "let x = 5;" },
+              { id: "c", text: "const x = 5;" },
+              { id: "d", text: "int x = 5;" }
+            ],
+            correctAnswer: "c"
+          },
+          {
+            id: 2,
+            text: "Comment accéder au premier élément d'un tableau nommé 'array' en JavaScript?",
+            options: [
+              { id: "a", text: "array[0]" },
+              { id: "b", text: "array[1]" },
+              { id: "c", text: "array.first()" },
+              { id: "d", text: "array.get(1)" }
+            ],
+            correctAnswer: "a"
+          },
+          {
+            id: 3,
+            text: "Quelle méthode est utilisée pour ajouter un élément à la fin d'un tableau?",
+            options: [
+              { id: "a", text: "push()" },
+              { id: "b", text: "append()" },
+              { id: "c", text: "add()" },
+              { id: "d", text: "insert()" }
+            ],
+            correctAnswer: "a"
+          }
+        ]
+      },
       thumbnailUrl: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158",
       completed: false,
       active: true,
@@ -208,6 +246,7 @@ const CoursePlayer = () => {
                   contentUrl={activeModule.contentUrl}
                   contentText={activeModule.contentText}
                   thumbnailUrl={activeModule.thumbnailUrl} 
+                  quiz={activeModule.quiz}
                 />
                 
                 {/* Module navigation */}
@@ -377,24 +416,153 @@ const Sidebar = ({
   );
 };
 
-// ContentPlayer component: Handles different content types
+// ContentPlayer component: Handles different content types including quizzes
 const ContentPlayer = ({ 
   contentType, 
   contentUrl, 
   contentText,
-  thumbnailUrl 
+  thumbnailUrl,
+  quiz
 }: { 
   contentType: string, 
   contentUrl?: string, 
   contentText?: string,
-  thumbnailUrl: string 
+  thumbnailUrl: string,
+  quiz?: any
 }) => {
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({});
+  const [quizCompleted, setQuizCompleted] = useState(false);
+  const [quizScore, setQuizScore] = useState(0);
+  const { toast } = useToast();
+
   const handleActionClick = () => {
     console.log(`Opening ${contentType} content: ${contentUrl}`);
     if (contentType === "pdf") {
       window.open(contentUrl, "_blank");
     }
   };
+
+  const handleAnswerSelect = (answer: string) => {
+    if (!quiz) return;
+    
+    setSelectedAnswers(prev => ({
+      ...prev,
+      [quiz.questions[currentQuestionIndex].id]: answer
+    }));
+  };
+
+  const handleNextQuestion = () => {
+    if (!quiz) return;
+    
+    if (currentQuestionIndex < quiz.questions.length - 1) {
+      setCurrentQuestionIndex(prev => prev + 1);
+    } else {
+      // Calculate score
+      let correct = 0;
+      quiz.questions.forEach((question: any) => {
+        if (selectedAnswers[question.id] === question.correctAnswer) {
+          correct++;
+        }
+      });
+      
+      const scorePercentage = Math.round((correct / quiz.questions.length) * 100);
+      setQuizScore(scorePercentage);
+      setQuizCompleted(true);
+      
+      toast({
+        title: scorePercentage >= 70 ? "Quiz réussi!" : "Quiz terminé",
+        description: scorePercentage >= 70 
+          ? `Félicitations! Vous avez obtenu ${scorePercentage}%` 
+          : `Vous avez obtenu ${scorePercentage}%. Vous pouvez réessayer.`,
+        variant: scorePercentage >= 70 ? "default" : "destructive"
+      });
+    }
+  };
+
+  const resetQuiz = () => {
+    setCurrentQuestionIndex(0);
+    setSelectedAnswers({});
+    setQuizCompleted(false);
+    setQuizScore(0);
+  };
+
+  // Render quiz content
+  if (contentType === "quiz" && quiz) {
+    if (quizCompleted) {
+      return (
+        <div className="bg-white border border-gray-200 rounded-lg p-6 mb-6">
+          <div className="text-center mb-6">
+            <h2 className="text-xl font-bold mb-2">Quiz terminé</h2>
+            <div className="inline-flex items-center justify-center p-4 bg-gray-100 rounded-full mb-4">
+              <span className={`text-3xl font-bold ${quizScore >= 70 ? 'text-green-600' : 'text-red-500'}`}>
+                {quizScore}%
+              </span>
+            </div>
+            <p className="text-gray-600 mb-4">
+              {quizScore >= 70 
+                ? "Félicitations! Vous avez réussi ce quiz." 
+                : "Vous n'avez pas atteint le score minimum requis. Vous pouvez réessayer."}
+            </p>
+            <Button 
+              onClick={resetQuiz} 
+              className="bg-brand-blue hover:bg-brand-blue/90"
+            >
+              Réessayer le quiz
+            </Button>
+          </div>
+        </div>
+      );
+    }
+
+    const question = quiz.questions[currentQuestionIndex];
+    return (
+      <Card className="mb-6">
+        <CardContent className="p-6">
+          <div className="mb-4">
+            <div className="flex justify-between text-sm text-gray-500 mb-1">
+              <span>Question {currentQuestionIndex + 1}/{quiz.questions.length}</span>
+              <span>{Math.round(((currentQuestionIndex + 1) / quiz.questions.length) * 100)}%</span>
+            </div>
+            <Progress 
+              value={((currentQuestionIndex + 1) / quiz.questions.length) * 100} 
+              className="h-2"
+            />
+          </div>
+          
+          <h3 className="text-lg font-semibold mb-4">{question.text}</h3>
+          
+          <RadioGroup 
+            value={selectedAnswers[question.id] || ""}
+            onValueChange={handleAnswerSelect}
+            className="space-y-3 mb-6"
+          >
+            {question.options.map((option: any) => (
+              <div key={option.id} className="flex items-center space-x-2 border p-3 rounded-md hover:bg-gray-50 cursor-pointer">
+                <RadioGroupItem value={option.id} id={`option-${option.id}`} />
+                <label 
+                  htmlFor={`option-${option.id}`} 
+                  className="flex-grow cursor-pointer"
+                >
+                  {option.text}
+                </label>
+              </div>
+            ))}
+          </RadioGroup>
+          
+          <div className="flex justify-end">
+            <Button 
+              onClick={handleNextQuestion}
+              disabled={!selectedAnswers[question.id]}
+              className="bg-brand-blue hover:bg-brand-blue/90"
+            >
+              {currentQuestionIndex === quiz.questions.length - 1 ? "Terminer" : "Question suivante"}
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
 
   // If content is text type, render formatted text content
   if (contentType === "text" && contentText) {
@@ -419,7 +587,7 @@ const ContentPlayer = ({
     );
   }
 
-  // For other content types (video, pdf, quiz, image)
+  // For other content types (video, pdf, image)
   return (
     <div className="aspect-video bg-black rounded-lg overflow-hidden mb-6 relative">
       {/* Display content based on type */}
