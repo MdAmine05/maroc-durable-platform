@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from 'react';
-import { ArrowLeft, Menu, X, Book, CheckCircle, PlayCircle, Clock, Download, ChevronRight, ChevronLeft } from 'lucide-react';
+import { ArrowLeft, Menu, X, Book, CheckCircle, PlayCircle, Clock, Download, ChevronRight, ChevronLeft, FileText, FileImage } from 'lucide-react';
 import { Progress } from "@/components/ui/progress";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,8 @@ const mockCourseData = {
       title: "Introduction à HTML5",
       description: "Découvrez les bases du HTML5 et comment structurer votre contenu web efficacement.",
       duration: "45 min",
-      videoUrl: "https://example.com/video1.mp4",
+      contentType: "video", // Added content type
+      contentUrl: "https://example.com/video1.mp4",
       thumbnailUrl: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6",
       completed: true,
       resources: [
@@ -30,7 +31,8 @@ const mockCourseData = {
       title: "CSS Fondamentaux",
       description: "Maîtrisez les concepts essentiels du CSS pour styliser vos pages web avec élégance.",
       duration: "52 min",
-      videoUrl: "https://example.com/video2.mp4",
+      contentType: "pdf", // Added content type
+      contentUrl: "https://example.com/css-fundamentals.pdf",
       thumbnailUrl: "https://images.unsplash.com/photo-1498050108023-c5249f4df085",
       completed: true,
       resources: [
@@ -43,7 +45,8 @@ const mockCourseData = {
       title: "JavaScript Bases",
       description: "Apprenez les fondamentaux de JavaScript, le langage de programmation du web.",
       duration: "63 min",
-      videoUrl: "https://example.com/video3.mp4",
+      contentType: "quiz", // Added content type
+      contentUrl: "#",
       thumbnailUrl: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158",
       completed: false,
       active: true,
@@ -57,7 +60,8 @@ const mockCourseData = {
       title: "Responsive Design",
       description: "Techniques pour rendre vos sites adaptables à tous les appareils.",
       duration: "48 min",
-      videoUrl: "https://example.com/video4.mp4",
+      contentType: "image", // Added content type
+      contentUrl: "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b",
       thumbnailUrl: "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b",
       completed: false,
       resources: [
@@ -69,7 +73,8 @@ const mockCourseData = {
       title: "Introduction à React",
       description: "Découvrez React, la bibliothèque JavaScript pour construire des interfaces utilisateur.",
       duration: "75 min",
-      videoUrl: "https://example.com/video5.mp4",
+      contentType: "video", // Added content type
+      contentUrl: "https://example.com/video5.mp4",
       thumbnailUrl: "https://images.unsplash.com/photo-1531297484001-80022131f5a1",
       completed: false,
       resources: [
@@ -184,10 +189,11 @@ const CoursePlayer = () => {
                   <p className="text-gray-600">{activeModule.description}</p>
                 </div>
                 
-                {/* Video player */}
-                <VideoPlayer 
-                  thumbnail={activeModule.thumbnailUrl} 
-                  videoUrl={activeModule.videoUrl} 
+                {/* Content player (handles different content types) */}
+                <ContentPlayer 
+                  contentType={activeModule.contentType}
+                  contentUrl={activeModule.contentUrl}
+                  thumbnailUrl={activeModule.thumbnailUrl} 
                 />
                 
                 {/* Module navigation */}
@@ -352,26 +358,57 @@ const Sidebar = ({
   );
 };
 
-// VideoPlayer component: Responsive video player
-const VideoPlayer = ({ thumbnail, videoUrl }: { thumbnail: string, videoUrl: string }) => {
+// ContentPlayer component: Handles different content types
+const ContentPlayer = ({ 
+  contentType, 
+  contentUrl, 
+  thumbnailUrl 
+}: { 
+  contentType: string, 
+  contentUrl: string, 
+  thumbnailUrl: string 
+}) => {
+  const handleActionClick = () => {
+    console.log(`Opening ${contentType} content: ${contentUrl}`);
+    if (contentType === "pdf") {
+      window.open(contentUrl, "_blank");
+    }
+  };
+
   return (
     <div className="aspect-video bg-black rounded-lg overflow-hidden mb-6 relative">
-      {/* Here we use a placeholder image, but could integrate a real video player */}
+      {/* Display content based on type */}
       <img 
-        src={thumbnail} 
-        alt="Thumbnail du cours" 
+        src={thumbnailUrl} 
+        alt="Contenu du cours" 
         className="w-full h-full object-cover"
       />
       
-      {/* Play button centered on thumbnail */}
+      {/* Content-specific action button */}
       <div className="absolute inset-0 flex items-center justify-center">
         <button 
           className="bg-white bg-opacity-75 rounded-full p-4 hover:bg-opacity-100 transition-opacity"
-          aria-label="Lire la vidéo"
-          onClick={() => console.log("Video playback would start here:", videoUrl)}
+          aria-label={`Accéder au contenu ${contentType}`}
+          onClick={handleActionClick}
         >
-          <PlayCircle className="h-12 w-12 text-brand-blue" />
+          {contentType === "video" && (
+            <PlayCircle className="h-12 w-12 text-brand-blue" />
+          )}
+          {contentType === "pdf" && (
+            <FileText className="h-12 w-12 text-brand-blue" />
+          )}
+          {contentType === "quiz" && (
+            <FileText className="h-12 w-12 text-brand-blue" />
+          )}
+          {contentType === "image" && (
+            <FileImage className="h-12 w-12 text-brand-blue" />
+          )}
         </button>
+      </div>
+      
+      {/* Content type indicator */}
+      <div className="absolute top-4 right-4 bg-black bg-opacity-75 text-white px-3 py-1 rounded-full text-xs uppercase">
+        {contentType}
       </div>
     </div>
   );
