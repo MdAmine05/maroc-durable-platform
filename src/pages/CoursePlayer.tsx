@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { ArrowLeft, Menu, X, Book, CheckCircle, PlayCircle, Clock, Download, ChevronRight, ChevronLeft, FileText, FileImage, ExternalLink, GraduationCap } from 'lucide-react';
 import { Progress } from "@/components/ui/progress";
@@ -231,8 +230,8 @@ const CoursePlayer = () => {
         />
         
         {/* Main content */}
-        <main className={`flex-1 transition-all duration-300 ${sidebarOpen ? 'md:ml-80' : ''}`}>
-          <div className="max-w-7xl mx-auto px-3 py-4">
+        <main className={`flex-1 transition-all duration-300 ${sidebarOpen ? 'md:ml-64' : ''}`}>
+          <div className="container mx-auto px-4 py-4 max-w-4xl">
             {activeModule && (
               <>
                 {/* Module title and description */}
@@ -350,7 +349,7 @@ const Sidebar = ({
       {/* Main sidebar */}
       <aside 
         className={`fixed md:sticky top-16 h-[calc(100vh-4rem)] bg-white shadow-md overflow-y-auto z-30 transition-all duration-300 ${
-          isOpen ? 'left-0 w-72' : '-left-72 md:left-0 md:w-0'
+          isOpen ? 'left-0 w-64' : '-left-64 md:left-0 md:w-0'
         }`}
       >
         <div className="p-3">
