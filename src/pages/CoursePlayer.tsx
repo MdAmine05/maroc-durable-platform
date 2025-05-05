@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import { ArrowLeft, Menu, X, Book, CheckCircle, PlayCircle, Clock, Download, ChevronRight, ChevronLeft, FileText, FileImage, ExternalLink, GraduationCap } from 'lucide-react';
 import { Progress } from "@/components/ui/progress";
@@ -231,12 +232,12 @@ const CoursePlayer = () => {
         
         {/* Main content */}
         <main className={`flex-1 transition-all duration-300 ${sidebarOpen ? 'md:ml-80' : ''}`}>
-          <div className="max-w-5xl mx-auto px-4 py-6">
+          <div className="max-w-7xl mx-auto px-3 py-4">
             {activeModule && (
               <>
                 {/* Module title and description */}
-                <div className="mb-6">
-                  <h1 className="text-2xl font-bold mb-2">{activeModule.title}</h1>
+                <div className="mb-4">
+                  <h1 className="text-2xl font-bold mb-1">{activeModule.title}</h1>
                   <p className="text-gray-600">{activeModule.description}</p>
                 </div>
                 
@@ -266,7 +267,7 @@ const CoursePlayer = () => {
                 <Exercises moduleId={activeModuleId} />
                 
                 {/* Resources and Notes section (side by side on desktop, stacked on mobile) */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
                   <Resources resources={activeModule.resources} />
                   <Notes 
                     value={notes} 
@@ -349,12 +350,12 @@ const Sidebar = ({
       {/* Main sidebar */}
       <aside 
         className={`fixed md:sticky top-16 h-[calc(100vh-4rem)] bg-white shadow-md overflow-y-auto z-30 transition-all duration-300 ${
-          isOpen ? 'left-0 w-80' : '-left-80 md:left-0 md:w-0'
+          isOpen ? 'left-0 w-72' : '-left-72 md:left-0 md:w-0'
         }`}
       >
-        <div className="p-4">
+        <div className="p-3">
           {/* Close button on mobile */}
-          <div className="flex justify-between items-center mb-4 md:hidden">
+          <div className="flex justify-between items-center mb-3 md:hidden">
             <h2 className="font-bold text-lg">Modules du cours</h2>
             <button 
               onClick={closeSidebar}
@@ -366,28 +367,28 @@ const Sidebar = ({
           </div>
           
           {/* Global course progress bar */}
-          <div className="mb-6">
+          <div className="mb-4">
             <div className="flex justify-between text-sm mb-1">
               <span>Progression du cours</span>
               <span>{progress}%</span>
             </div>
-            <Progress value={progress} className="h-2.5" />
+            <Progress value={progress} className="h-2" />
           </div>
           
           {/* Module list */}
-          <ul className="space-y-2">
+          <ul className="space-y-1.5">
             {modules.map((module) => (
               <li key={module.id}>
                 <button
                   onClick={() => onModuleSelect(module.id)}
-                  className={`w-full text-left p-3 rounded-lg flex items-start transition-colors ${
+                  className={`w-full text-left p-2.5 rounded-lg flex items-start transition-colors ${
                     module.id === activeModuleId 
                       ? 'bg-blue-50 border-l-4 border-brand-blue' 
                       : 'hover:bg-gray-50'
                   }`}
                 >
                   {/* Module status icon (completed, active, or upcoming) */}
-                  <div className="mr-3 mt-0.5">
+                  <div className="mr-2.5 mt-0.5">
                     {module.completed ? (
                       <CheckCircle className="h-5 w-5 text-green-500" />
                     ) : module.id === activeModuleId ? (
@@ -630,9 +631,9 @@ const ContentPlayer = ({
 // New component for Final Exam Link
 const FinalExam = ({ examLink }: { examLink: string }) => {
   return (
-    <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-indigo-100 rounded-lg p-6 mt-8 mb-8">
+    <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-indigo-100 rounded-lg p-4 mt-5 mb-5">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between">
-        <div className="mb-4 md:mb-0">
+        <div className="mb-3 md:mb-0">
           <div className="flex items-center">
             <GraduationCap className="h-6 w-6 text-brand-blue mr-2" />
             <h2 className="text-lg font-bold">Examen Final</h2>
@@ -667,7 +668,7 @@ const ModuleNav = ({
   onNext: () => void 
 }) => {
   return (
-    <div className="flex justify-between items-center my-6">
+    <div className="flex justify-between items-center my-4">
       <Button
         onClick={onPrevious}
         disabled={currentIndex === 0}
@@ -703,9 +704,9 @@ const Exercises = ({ moduleId }: { moduleId: number }) => {
   const { toast } = useToast();
   
   return (
-    <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 mt-8">
+    <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 mt-5">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between">
-        <div className="mb-4 md:mb-0">
+        <div className="mb-3 md:mb-0">
           <h2 className="text-lg font-bold mb-1">Exercices pratiques</h2>
           <p className="text-sm text-gray-600">Consolidez vos connaissances avec ces exercices interactifs</p>
         </div>
@@ -726,20 +727,20 @@ const Exercises = ({ moduleId }: { moduleId: number }) => {
 // Resources component: List of downloadable resources
 const Resources = ({ resources }: { resources: any[] }) => {
   return (
-    <div className="bg-white border border-gray-200 rounded-lg p-6">
-      <h2 className="text-lg font-bold mb-4">Ressources</h2>
+    <div className="bg-white border border-gray-200 rounded-lg p-4">
+      <h2 className="text-lg font-bold mb-3">Ressources</h2>
       
       {resources.length === 0 ? (
         <p className="text-gray-500 text-sm">Aucune ressource disponible pour ce module.</p>
       ) : (
-        <ul className="space-y-3">
+        <ul className="space-y-2">
           {resources.map(resource => (
             <li key={resource.id}>
               <a 
                 href={resource.url} 
-                className="flex items-start p-3 hover:bg-gray-50 rounded-lg transition-colors"
+                className="flex items-start p-2.5 hover:bg-gray-50 rounded-lg transition-colors"
               >
-                <Download className="h-5 w-5 mr-3 text-brand-blue" />
+                <Download className="h-5 w-5 mr-2 text-brand-blue" />
                 <div>
                   <h3 className="font-medium text-sm">{resource.title}</h3>
                   <span className="text-xs text-gray-500">{resource.type}</span>
@@ -764,17 +765,17 @@ const Notes = ({
   onSave: () => void 
 }) => {
   return (
-    <div className="bg-white border border-gray-200 rounded-lg p-6">
-      <h2 className="text-lg font-bold mb-4">Mes notes</h2>
+    <div className="bg-white border border-gray-200 rounded-lg p-4">
+      <h2 className="text-lg font-bold mb-3">Mes notes</h2>
       
       <Textarea
         value={value}
         onChange={onChange}
-        className="w-full h-48 text-sm resize-none"
+        className="w-full h-40 text-sm resize-none"
         placeholder="Prenez des notes pendant que vous suivez le cours..."
       />
       
-      <div className="mt-3 flex justify-end">
+      <div className="mt-2 flex justify-end">
         <Button
           onClick={onSave}
           className="bg-brand-blue hover:bg-brand-blue/90"
